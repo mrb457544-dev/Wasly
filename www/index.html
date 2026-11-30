@@ -3,31 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087e68">
 <title>Wasly</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f8;font-family:Arial;color:#172b25}
-header{background:#087e68;color:white;padding:22px;font-size:27px;font-weight:bold}
-.tabs{display:flex;background:white;padding:15px;justify-content:space-around}
-.tabs span{font-weight:bold;color:#087e68}
-.welcome{text-align:center;margin-top:100px;padding:25px}
-.logo{font-size:65px}
-h2{color:#087e68}
-p{color:#777;line-height:1.8}
+body{margin:0;background:#f4f8f6;font-family:Arial,sans-serif;color:#18352d}
+main{max-width:430px;margin:auto;min-height:100vh;padding:55px 24px 25px;display:flex;flex-direction:column;align-items:center}
+.logo{width:85px;height:85px;border-radius:27px;background:#087e68;color:white;display:grid;place-items:center;font-size:43px;box-shadow:0 8px 25px #087e6830}
+h1{color:#087e68;margin:17px 0 5px;font-size:32px}
+.subtitle{color:#71817b;margin:0 0 45px}
+.card{width:100%;background:white;border-radius:22px;padding:24px;box-shadow:0 8px 30px #173b2b0c}
+h2{font-size:21px;margin:0 0 10px}
+p{color:#788780;line-height:1.8;font-size:14px}
+label{display:block;font-size:14px;margin:22px 0 9px;font-weight:bold}
+.phone{display:flex;gap:9px}
+select,input{font-size:16px;border:1px solid #dce7e2;border-radius:12px;padding:14px;background:#fff;min-width:0}
+select{width:112px;color:#18352d}
+input{flex:1;width:100%;outline:none}
+input:focus,select:focus{border-color:#087e68}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:#087e68;color:white;font-size:16px;font-weight:bold;margin-top:22px}
+button:disabled{opacity:.6}
+#codeScreen{display:none}
+#message{font-size:13px;text-align:center;margin-top:14px;min-height:22px}
+footer{margin-top:auto;padding-top:35px;color:#9aa8a2;font-size:12px;text-align:center}
 </style>
 </head>
 <body>
-<header>Wasly 💬</header>
-<div class="tabs">
-<span>المحادثات</span>
-<span>الحالات</span>
-<span>المجموعات</span>
-</div>
-<div class="welcome">
+<main>
 <div class="logo">💬</div>
-<h2>أهلاً بك في Wasly</h2>
-<p>تواصل مع أصدقائك وعائلتك بسهولة وأمان.</p>
+<h1>Wasly</h1>
+<p class="subtitle">تواصل مع من تحب، أينما كنت</p>
+
+<section class="card" id="phoneScreen">
+<h2>مرحباً بك 👋</h2>
+<p>أدخل رقم هاتفك لنرسل لك رمز التحقق.</p>
+<label for="phone">رقم الهاتف</label>
+<div class="phone">
+<select id="country">
+<option value="+967" selected>🇾🇪 +967</option>
+<option value="+966">🇸🇦 +966</option>
+<option value="+971">🇦🇪 +971</option>
+<option value="+20">🇪🇬 +20</option>
+<option value="+1">🇺🇸 +1</option>
+</select>
+<input id="phone" type="tel" inputmode="numeric" placeholder="7XXXXXXXX" autocomplete="tel-national">
 </div>
+<button id="send">إرسال رمز التحقق</button>
+<div id="message"></div>
+</section>
+
+<section class="card" id="codeScreen">
+<h2>تأكيد رقم الهاتف</h2>
+<p>أدخل رمز التحقق الذي وصلك برسالة SMS.</p>
+<label for="code">رمز التحقق</label>
+<input id="code" type="text" inputmode="numeric" maxlength="6" placeholder="أدخل الرمز">
+<button id="verify">تأكيد الرمز</button>
+<button id="back" style="background:#e8f2ee;color:#087e68;margin-top:10px">تغيير رقم الهاتف</button>
+<div id="codeMessage"></div>
+</section>
+
+<footer>Wasly © 2026</footer>
+</main>
+<script type="module" src="/src.js"></script>
 </body>
 </html>
-

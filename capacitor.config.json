@@ -1,5 +1,13 @@
 {
   "appId": "com.wasly.chat",
   "appName": "Wasly",
-  "webDir": "www"
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "providers": [
+        "phone"
+      ],
+      "skipNativeAuth": false
+    }
+  }
 }

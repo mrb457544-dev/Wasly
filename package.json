@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "vite build --root www --outDir ../dist"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +17,8 @@
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "firebase": "^12.19.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
   }
 }
