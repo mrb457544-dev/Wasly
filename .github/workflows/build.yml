@@ -45,7 +45,7 @@ jobs:
           chmod +x android/gradlew
           cd android
           ./gradlew assembleDebug
-
+         ./gradlew signingReport
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
